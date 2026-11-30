@@ -112,6 +112,20 @@ nonisolated enum MarkdownHTML {
             return value
         }
 
+        /// `--table-header-text` for a header background: `initial` (the body
+        /// text) when `text` reads at 4.5:1 or better, else the more readable
+        /// of dark and white. A translucent background keeps the body text.
+        static func headerText(on background: String, text: String) -> String {
+            guard background.count == 7,
+                  let back = Theme.luminance(ofHex: background) else { return "initial" }
+            func contrast(_ color: String) -> Double {
+                let fore = Theme.luminance(ofHex: color) ?? 0
+                return (max(back, fore) + 0.05) / (min(back, fore) + 0.05)
+            }
+            if contrast(text) >= 4.5 { return "initial" }
+            return contrast("#ffffff") >= contrast("#1d1d1f") ? "#ffffff" : "#1d1d1f"
+        }
+
         /// Override rules mirroring the stylesheet's three palette buckets:
         /// bare `:root` (light), the host color-scheme attribute (Quick
         /// Look), and the media query (app windows following the system).
@@ -183,6 +197,28 @@ nonisolated enum MarkdownHTML {
             for property in ["--table-header-bg", "--table-border", "--table-stripe"] {
                 rules += Self.propertyRules(property, light: lightTableColors[property],
                                             dark: darkTableColors[property])
+            }
+            // The light header background also shows in dark mode when dark
+            // has none of its own, so each scheme's text is picked for the
+            // background it actually shows. A theme's own header text wins,
+            // and like the background, its light value also covers dark.
+            let lightHeaderText = Self.sanitizedHexColor(lightColors["--table-header-text"])
+            let darkHeaderText = Self.sanitizedHexColor(darkColors["--table-header-text"])
+            let lightHeader = Self.sanitizedHexColor(lightTableColors["--table-header-bg"])
+            let darkHeader = Self.sanitizedHexColor(darkTableColors["--table-header-bg"])
+            if lightHeaderText == nil, let header = lightHeader {
+                let text = Self.sanitizedHexColor(lightText) ?? "#1d1d1f"
+                rules.append(":root { --table-header-text: \(Self.headerText(on: header, text: text)); }")
+            }
+            if darkHeaderText ?? lightHeaderText == nil, let header = darkHeader ?? lightHeader {
+                let text = Self.sanitizedHexColor(darkText) ?? "#f5f5f7"
+                let value = Self.headerText(on: header, text: text)
+                rules.append(":root[data-mdp-color-scheme=\"dark\"] { --table-header-text: \(value); }")
+                rules.append("""
+                @media (prefers-color-scheme: dark) {
+                    :root:not([data-mdp-color-scheme="light"]) { --table-header-text: \(value); }
+                }
+                """)
             }
             for property in Set(lightColors.keys).union(darkColors.keys).sorted()
             where Self.isColorProperty(property) {

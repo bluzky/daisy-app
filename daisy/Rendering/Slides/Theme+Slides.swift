@@ -242,6 +242,10 @@ nonisolated extension Theme {
         for token in ["table-header-bg", "table-header-text", "table-border", "table-stripe"] {
             if let color = tokens[token] { result.append(("--\(token)", color)) }
         }
+        // A reading theme's header text is picked for its own header color.
+        if tokens["table-header-bg"] != nil, tokens["table-header-text"] == nil {
+            result.append(("--table-header-text", "initial"))
+        }
         for color in WidgetColor.allCases {
             if let value = tokens[String(color.cssProperty.dropFirst(2))] { result.append((color.cssProperty, value)) }
         }
