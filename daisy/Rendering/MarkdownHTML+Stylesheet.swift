@@ -989,7 +989,8 @@ nonisolated extension MarkdownHTML {
         width: 100%;
     }
     /* A theme sets `--table-border`, `--table-header-bg` and
-       `--table-header-text`; unset, tables keep the plain look. */
+       `--table-header-text`; unset, tables keep the plain look. A reading
+       theme's header text is derived from its header background. */
     th, td {
         padding: 8px 12px;
         border-top: 1px solid var(--table-border, var(--grid));
