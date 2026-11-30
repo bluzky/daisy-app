@@ -416,6 +416,24 @@ final class MarkdownHTMLRenderTests: XCTestCase {
         XCTAssertFalse(MarkdownHTML.ThemeOverrides(tableStyle: .lines).css.contains(".md-table-scroll"))
     }
 
+    func testTableHeaderTextStaysReadableOnTheHeaderColor() {
+        typealias Overrides = MarkdownHTML.ThemeOverrides
+        XCTAssertEqual(Overrides.headerText(on: "#0057b8", text: "#111111"), "#ffffff")
+        XCTAssertEqual(Overrides.headerText(on: "#F5F5F7", text: "#1D1D1F"), "initial")
+        XCTAssertEqual(Overrides.headerText(on: "#F5F5F7", text: "#F5F5F7"), "#1d1d1f")
+        XCTAssertEqual(Overrides.headerText(on: "#0057b880", text: "#111111"), "initial")
+        let css = Overrides(lightTableColors: ["--table-header-bg": "#F5F5F7"]).css
+        XCTAssertTrue(css.contains(":root { --table-header-text: initial; }"))
+        XCTAssertTrue(css.contains(":root[data-mdp-color-scheme=\"dark\"] { --table-header-text: #1d1d1f; }"),
+                      "the light header shows in dark mode too")
+        XCTAssertFalse(Overrides(lightText: "#111111").css.contains("--table-header-text"))
+        let explicit = Overrides(lightTableColors: ["--table-header-bg": "#0057b8"],
+                                 lightColors: ["--table-header-text": "#ffee00"]).css
+        XCTAssertEqual(explicit.components(separatedBy: "--table-header-text").count, 2,
+                       "a theme's own header text is not overridden, in light or dark")
+        XCTAssertTrue(explicit.contains(":root { --table-header-text: #ffee00; }"))
+    }
+
     func testTableStyleSettingPersistsAndPresetsClearIt() throws {
         let suite = "doc.daisy.tests.\(UUID().uuidString)"
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))

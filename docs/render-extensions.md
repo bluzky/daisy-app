@@ -23,7 +23,9 @@ are always enabled and do not appear in Settings. Heading color is a theme
 setting (`--heading`), not an extension. Table colors and style are theme
 settings too (`--table-border`, `--table-header-bg`, `--table-stripe`, and a
 style of `lines`, `grid`, `striped` or `minimal`), in Customize Theme and in
-slide themes.
+slide themes. A reading theme's header text switches to dark or white when
+the body text is hard to read on its header color, unless the theme sets
+`--table-header-text`; a slide theme always sets it itself.
 
 Slides (`SlidesExtension`) is registered too, but is not toggleable: a deck
 is something the document asks for, not a reading preference. Splitting a
