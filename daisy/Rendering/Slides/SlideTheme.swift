@@ -154,6 +154,10 @@ nonisolated struct SlideTheme: Equatable {
         for (key, property) in Self.tableColorProperties {
             if let color = colors[key] { deck.append("\(property): \(color);") }
         }
+        // A reading theme's header text is picked for its own header color.
+        if colors["table_header"] != nil, colors["table_header_text"] == nil {
+            deck.append("--table-header-text: initial;")
+        }
         // The widget palette: `widget_accent`, `widget_series_1`, …
         for color in WidgetColor.allCases {
             if let value = colors[color.slideThemeKey] { deck.append("\(color.cssProperty): \(value);") }
