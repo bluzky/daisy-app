@@ -427,6 +427,11 @@ final class MarkdownHTMLRenderTests: XCTestCase {
         XCTAssertTrue(css.contains(":root[data-mdp-color-scheme=\"dark\"] { --table-header-text: #1d1d1f; }"),
                       "the light header shows in dark mode too")
         XCTAssertFalse(Overrides(lightText: "#111111").css.contains("--table-header-text"))
+        let explicit = Overrides(lightTableColors: ["--table-header-bg": "#0057b8"],
+                                 lightColors: ["--table-header-text": "#ffee00"]).css
+        XCTAssertEqual(explicit.components(separatedBy: "--table-header-text").count, 2,
+                       "a theme's own header text is not overridden, in light or dark")
+        XCTAssertTrue(explicit.contains(":root { --table-header-text: #ffee00; }"))
     }
 
     func testTableStyleSettingPersistsAndPresetsClearIt() throws {
