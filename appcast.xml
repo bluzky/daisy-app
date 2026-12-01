@@ -6,6 +6,39 @@
         <description>Most recent changes to Daisy</description>
         <language>en</language>
         <item>
+            <title>Version 1.2.0</title>
+            <pubDate>Tue, 01 Dec 2026 08:26:43 GMT</pubDate>
+            <sparkle:version>75</sparkle:version>
+            <sparkle:shortVersionString>1.2.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description>&lt;p&gt;Build dashboards from plain Markdown, lay out pages with columns and cards, and style everything with your own CSS themes.&lt;/p&gt;
+&lt;h4&gt;Added&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Widgets.&lt;/strong&gt; Draw stat tiles, charts and progress bars from fenced blocks, and sparklines, badges, progress bars and shapes inline, in Read mode, the editor, slides, Quick Look and PDF. See [Widgets](https://github.com/bluzky/daisy-app/blob/main/docs/widgets.md) ([#72](https://github.com/bluzky/daisy-app/pull/72), [#74](https://github.com/bluzky/daisy-app/pull/74), [#79](https://github.com/bluzky/daisy-app/pull/79)).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Columns.&lt;/strong&gt; Type &lt;code&gt;/columns&lt;/code&gt; to lay blocks side by side in any document ([#67](https://github.com/bluzky/daisy-app/pull/67)).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Cards.&lt;/strong&gt; Type &lt;code&gt;/card&lt;/code&gt; to frame blocks as a panel with its own fill, border, color and shape ([#74](https://github.com/bluzky/daisy-app/pull/74)).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Your own reading themes.&lt;/strong&gt; Add CSS themes to &lt;code&gt;~/.config/daisy/themes/&lt;/code&gt; and choose one in *View → Theme*; one file styles the reading view, the editor and slides ([#76](https://github.com/bluzky/daisy-app/pull/76), [#77](https://github.com/bluzky/daisy-app/pull/77)).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Bookmarks menu.&lt;/strong&gt; Open saved files and folders from *File → Bookmarks* ([#68](https://github.com/bluzky/daisy-app/pull/68)).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Content width in Themes &amp;amp; Settings.&lt;/strong&gt; Choose a narrow, normal or full-width page from the popover ([#66](https://github.com/bluzky/daisy-app/pull/66), [#69](https://github.com/bluzky/daisy-app/pull/69)).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Full-screen Mermaid diagrams while presenting.&lt;/strong&gt; Open a diagram above the slides, zoom and pan it, and press Esc to return to the same slide ([#80](https://github.com/bluzky/daisy-app/pull/80)).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Install AI Skills menu action.&lt;/strong&gt; Replaces Install Slides Skill and also installs &lt;code&gt;daisy-widgets&lt;/code&gt;, which teaches your AI assistant to write widgets ([#72](https://github.com/bluzky/daisy-app/pull/72), [#74](https://github.com/bluzky/daisy-app/pull/74)).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4&gt;Changed&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Slide themes are CSS files.&lt;/strong&gt; YAML themes in &lt;code&gt;~/.config/daisy/slide-themes/&lt;/code&gt; are no longer read; see [how to convert them](https://github.com/bluzky/daisy-app/blob/main/docs/slides.md#themes-from-earlier-versions). The slide themes &lt;code&gt;paper&lt;/code&gt; and &lt;code&gt;midnight&lt;/code&gt; are now &lt;code&gt;paper-warm&lt;/code&gt; and &lt;code&gt;midnight-navy&lt;/code&gt;; decks naming &lt;code&gt;light&lt;/code&gt; or &lt;code&gt;dark&lt;/code&gt;, or the removed reading theme &lt;code&gt;bold&lt;/code&gt;, use the reading theme ([#76](https://github.com/bluzky/daisy-app/pull/76)).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Frontmatter properties collapse in Read mode&lt;/strong&gt;, as they do in the editor ([#68](https://github.com/bluzky/daisy-app/pull/68)).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Clicking commented text scrolls the open Comments sidebar to that comment&lt;/strong&gt; ([#66](https://github.com/bluzky/daisy-app/pull/66)).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Closing a folder window&amp;#x27;s last tab keeps the window open&lt;/strong&gt; ([#68](https://github.com/bluzky/daisy-app/pull/68)).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4&gt;Fixed&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Table columns keep a readable minimum width&lt;/strong&gt; instead of shrinking to a sliver ([#66](https://github.com/bluzky/daisy-app/pull/66)).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;⌘A in a table cell selects only that cell&lt;/strong&gt; ([#66](https://github.com/bluzky/daisy-app/pull/66)).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Sidebar bookmarks appear in windows with no folder&lt;/strong&gt; ([#68](https://github.com/bluzky/daisy-app/pull/68)).&lt;/li&gt;
+&lt;/ul&gt;</description>
+            <enclosure url="https://github.com/bluzky/daisy-app/releases/download/v1.2.0/Daisy-1.2.0.dmg" length="18185651" type="application/octet-stream" sparkle:edSignature="qYC+qQvFHNp8heUYkZAJAWgFWehSNwoKZlnFGsnyb8l3BAzGLWbOtZZ4U6kuXp70FXaSLcANcPPa2uROwxosAg==" />
+        </item>
+        <item>
             <title>Version 1.1.1</title>
             <pubDate>Sat, 21 Nov 2026 04:41:27 GMT</pubDate>
             <sparkle:version>74</sparkle:version>
