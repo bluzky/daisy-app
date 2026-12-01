@@ -14,8 +14,8 @@ import Foundation
 
 enum WhatsNewPolicy {
     /// The release that introduced `WhatsNewFeature.current`.
-    static let featuresVersion = "0.10.0"
-    static let featuresBuild = 71
+    static let featuresVersion = "1.2.0"
+    static let featuresBuild = 75
 
     static let lastBuildKey = "MarkdownPreview.whatsNewLastBuild"
 

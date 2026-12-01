@@ -20,28 +20,28 @@ struct WhatsNewFeature: Identifiable {
     static var current: [WhatsNewFeature] {
         [
             WhatsNewFeature(
-                id: "workspace-tabs",
-                symbol: "rectangle.stack",
-                title: L("Files open as tabs"),
-                detail: L("Every file from a folder opens as a tab in its window. Click once to preview, double-click to keep it.")
+                id: "widgets",
+                symbol: "chart.bar",
+                title: L("Charts and widgets"),
+                detail: L("Draw stat tiles, charts, progress bars and badges from plain Markdown, in Read Mode and the editor.")
             ),
             WhatsNewFeature(
-                id: "link-to-file",
-                symbol: "link.badge.plus",
-                title: L("Link to project files"),
-                detail: L("Type /link in Edit Mode to find a file in the project and insert a relative link to it.")
+                id: "user-themes",
+                symbol: "paintpalette",
+                title: L("Your own themes"),
+                detail: L("Add CSS themes to ~/.config/daisy/themes and pick one in View > Theme.")
             ),
             WhatsNewFeature(
-                id: "cycle-list-items",
-                symbol: "checklist",
-                title: L("Faster checklists"),
-                detail: L("Press ⌘↩ on a list item to turn it into a checklist item, check it, and back.")
+                id: "columns-cards",
+                symbol: "rectangle.split.2x1",
+                title: L("Columns and cards"),
+                detail: L("Type /columns or /card to lay blocks side by side or frame them as a panel.")
             ),
             WhatsNewFeature(
-                id: "read-files-from-finder",
-                symbol: "book",
-                title: L("Read files from Finder"),
-                detail: L("Files opened from Finder start in Read Mode, in a narrower window sized for reading.")
+                id: "bookmarks-menu",
+                symbol: "bookmark",
+                title: L("Bookmarks menu"),
+                detail: L("Open saved files and folders from File > Bookmarks.")
             ),
         ]
     }
@@ -55,7 +55,7 @@ struct WhatsNewView: View {
     /// The GitHub release page for the announced version; release tags are
     /// `v` followed by `MARKETING_VERSION`.
     static let releaseNotesURL = URL(
-        string: "https://github.com/pluk-inc/markdown-preview/releases/tag/v\(WhatsNewPolicy.featuresVersion)"
+        string: "https://github.com/bluzky/daisy-app/releases/tag/v\(WhatsNewPolicy.featuresVersion)"
     )!
 
     let features: [WhatsNewFeature]

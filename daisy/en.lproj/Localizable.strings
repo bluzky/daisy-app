@@ -358,14 +358,14 @@
 "What’s New in Daisy %@" = "What’s New in Daisy %@";
 "Release Notes" = "Release Notes";
 "Continue" = "Continue";
-"Files open as tabs" = "Files open as tabs";
-"Every file from a folder opens as a tab in its window. Click once to preview, double-click to keep it." = "Every file from a folder opens as a tab in its window. Click once to preview, double-click to keep it.";
-"Link to project files" = "Link to project files";
-"Type /link in Edit Mode to find a file in the project and insert a relative link to it." = "Type /link in Edit Mode to find a file in the project and insert a relative link to it.";
-"Faster checklists" = "Faster checklists";
-"Press ⌘↩ on a list item to turn it into a checklist item, check it, and back." = "Press ⌘↩ on a list item to turn it into a checklist item, check it, and back.";
-"Read files from Finder" = "Read files from Finder";
-"Files opened from Finder start in Read Mode, in a narrower window sized for reading." = "Files opened from Finder start in Read Mode, in a narrower window sized for reading.";
+"Charts and widgets" = "Charts and widgets";
+"Draw stat tiles, charts, progress bars and badges from plain Markdown, in Read Mode and the editor." = "Draw stat tiles, charts, progress bars and badges from plain Markdown, in Read Mode and the editor.";
+"Your own themes" = "Your own themes";
+"Add CSS themes to ~/.config/daisy/themes and pick one in View > Theme." = "Add CSS themes to ~/.config/daisy/themes and pick one in View > Theme.";
+"Columns and cards" = "Columns and cards";
+"Type /columns or /card to lay blocks side by side or frame them as a panel." = "Type /columns or /card to lay blocks side by side or frame them as a panel.";
+"Bookmarks menu" = "Bookmarks menu";
+"Open saved files and folders from File > Bookmarks." = "Open saved files and folders from File > Bookmarks.";
 
 /* Reading preferences */
 "Strict line breaks" = "Strict line breaks";
