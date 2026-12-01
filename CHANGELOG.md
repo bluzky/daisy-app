@@ -1,5 +1,33 @@
 # Changelog
 
+## [1.2.0] – 2026-12-01
+
+Build dashboards from plain Markdown, lay out pages with columns and cards, and style everything with your own CSS themes.
+
+### Added
+
+- **Widgets.** Draw stat tiles, charts and progress bars from fenced blocks, and sparklines, badges, progress bars and shapes inline, in Read mode, the editor, slides, Quick Look and PDF. See [Widgets](https://github.com/bluzky/daisy-app/blob/main/docs/widgets.md) ([#72](https://github.com/bluzky/daisy-app/pull/72), [#74](https://github.com/bluzky/daisy-app/pull/74), [#79](https://github.com/bluzky/daisy-app/pull/79)).
+- **Columns.** Type `/columns` to lay blocks side by side in any document ([#67](https://github.com/bluzky/daisy-app/pull/67)).
+- **Cards.** Type `/card` to frame blocks as a panel with its own fill, border, color and shape ([#74](https://github.com/bluzky/daisy-app/pull/74)).
+- **Your own reading themes.** Add CSS themes to `~/.config/daisy/themes/` and choose one in *View → Theme*; one file styles the reading view, the editor and slides ([#76](https://github.com/bluzky/daisy-app/pull/76), [#77](https://github.com/bluzky/daisy-app/pull/77)).
+- **Bookmarks menu.** Open saved files and folders from *File → Bookmarks* ([#68](https://github.com/bluzky/daisy-app/pull/68)).
+- **Content width in Themes & Settings.** Choose a narrow, normal or full-width page from the popover ([#66](https://github.com/bluzky/daisy-app/pull/66), [#69](https://github.com/bluzky/daisy-app/pull/69)).
+- **Full-screen Mermaid diagrams while presenting.** Open a diagram above the slides, zoom and pan it, and press Esc to return to the same slide ([#80](https://github.com/bluzky/daisy-app/pull/80)).
+- **Install AI Skills menu action.** Replaces Install Slides Skill and also installs `daisy-widgets`, which teaches your AI assistant to write widgets ([#72](https://github.com/bluzky/daisy-app/pull/72), [#74](https://github.com/bluzky/daisy-app/pull/74)).
+
+### Changed
+
+- **Slide themes are CSS files.** YAML themes in `~/.config/daisy/slide-themes/` are no longer read; see [how to convert them](https://github.com/bluzky/daisy-app/blob/main/docs/slides.md#themes-from-earlier-versions). The slide themes `paper` and `midnight` are now `paper-warm` and `midnight-navy`; decks naming `light` or `dark`, or the removed reading theme `bold`, use the reading theme ([#76](https://github.com/bluzky/daisy-app/pull/76)).
+- **Frontmatter properties collapse in Read mode**, as they do in the editor ([#68](https://github.com/bluzky/daisy-app/pull/68)).
+- **Clicking commented text scrolls the open Comments sidebar to that comment** ([#66](https://github.com/bluzky/daisy-app/pull/66)).
+- **Closing a folder window's last tab keeps the window open** ([#68](https://github.com/bluzky/daisy-app/pull/68)).
+
+### Fixed
+
+- **Table columns keep a readable minimum width** instead of shrinking to a sliver ([#66](https://github.com/bluzky/daisy-app/pull/66)).
+- **⌘A in a table cell selects only that cell** ([#66](https://github.com/bluzky/daisy-app/pull/66)).
+- **Sidebar bookmarks appear in windows with no folder** ([#68](https://github.com/bluzky/daisy-app/pull/68)).
+
 ## [1.1.1] – 2026-11-21
 
 Comments now work on tables and slides in Read mode.
