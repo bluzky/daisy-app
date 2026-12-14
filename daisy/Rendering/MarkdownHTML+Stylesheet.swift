@@ -876,6 +876,26 @@ nonisolated extension MarkdownHTML {
         .md-column { flex: 1 1 0; }
     }
 
+    /* Page breaks from `<!-- pagebreak -->` (EscapingHTMLFormatter+PageBreaks.swift).
+       On screen a dashed rule shows where the page ends; on paper the rule
+       goes and the next block starts a new page, without the top margin it
+       would have mid-page. Print and PDF export both break here, so these
+       rules are not limited to `:root:not(.\(previewPrintClass))`. */
+    .md-page-break {
+        height: 0;
+        margin: \(textScaled(largeBlockSpacing)) 0;
+        border: 0;
+        border-top: 1px dashed var(--grid);
+    }
+    @media print {
+        .md-page-break {
+            break-before: page;
+            margin: 0;
+            border-top: 0;
+        }
+        .md-page-break + * { margin-top: 0; }
+    }
+
     /* Cards from `<!-- card … -->` … `<!-- end-card -->`
        (EscapingHTMLFormatter+Cards.swift). Each option is a class that sets
        one part of the look through custom properties: `fill` the

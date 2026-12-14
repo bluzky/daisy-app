@@ -1,6 +1,6 @@
 # Layout
 
-Columns, cards and text alignment. Columns and cards are HTML comments on their own lines, so other Markdown viewers show the blocks one after another. See [Columns](../docs/columns.md) and [Cards](../docs/cards.md) for every option.
+Columns, cards and text alignment. Columns and cards are HTML comments on their own lines, so other Markdown viewers show the blocks one after another. See [Columns](https://github.com/bluzky/daisy-app/blob/main/docs/columns.md) and [Cards](https://github.com/bluzky/daisy-app/blob/main/docs/cards.md) for every option.
 
 ## Columns
 

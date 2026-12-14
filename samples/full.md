@@ -229,7 +229,7 @@ Each marker should be round, vertically centered, and visibly separated from the
 <details open>
 <summary><strong>Expanded details with a Markdown list</strong></summary>
 
-- [Every linked item needs a clear marker gap.](../README.md)
+- [Every linked item needs a clear marker gap.](https://github.com/bluzky/daisy-app/blob/main/README.md)
 - Run `inline code` after the marker without touching it.
 - One item wraps onto a second line so its continuation stays aligned with the first letter rather than the marker or the page edge. This sentence is deliberately long enough to wrap in a normal document window.
 - Never let an uppercase vertical stroke merge with the marker.

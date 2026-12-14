@@ -127,6 +127,9 @@ private struct BlockContext {
     var tableCell = false
     /// Text declarations of the table cell being written, if any.
     var tableCellText = ElementStyle()
+
+    /// Not inside a quote, list or table cell.
+    var isTopLevel: Bool { quoteDepth == 0 && listLevel == nil && !tableCell }
 }
 
 private struct DocxBuilder {
@@ -260,6 +263,11 @@ private struct DocxBuilder {
         case is ThematicBreak:
             let border = DocxProperties.paragraphBorders(theme.declarations(.rule).border)
             body += "<w:p><w:pPr>\(border)</w:pPr></w:p>"
+        case let html as HTMLBlock where DocumentPageBreak.isMarker(html):
+            // Only a top-level marker breaks the page, as in the preview.
+            if context.isTopLevel {
+                body += "<w:p><w:r><w:br w:type=\"page\"/></w:r></w:p>"
+            }
         default:
             // HTML blocks and anything else with no Word equivalent.
             break

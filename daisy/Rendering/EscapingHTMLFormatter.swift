@@ -851,7 +851,7 @@ nonisolated struct EscapingHTMLFormatter: MarkupWalker {
 
     // MARK: Block elements
 
-    private func sourceLineAttribute(_ markup: Markup) -> String {
+    func sourceLineAttribute(_ markup: Markup) -> String {
         guard let range = markup.range else { return "" }
         let start = range.lowerBound.line + sourceLineOffset
         // SourceRange is half-open. A range ending at column 1 belongs to the
