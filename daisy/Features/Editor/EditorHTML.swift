@@ -807,11 +807,17 @@ nonisolated enum EditorHTML {
             word-break: normal;
             cursor: text;
         }
-        /* Inline code in a cell keeps its natural width, as in Read mode, so
-           auto table layout reserves room for it instead of splitting it. */
+        /* Inline code in a cell keeps its natural width up to 200px, so auto
+           table layout reserves room for short code such as `mapped_status`.
+           Longer code (file paths) is capped at 200px and wraps inside it, so
+           one long path cannot claim its column's width and squeeze the
+           others. Read mode still keeps all code in a cell on one line. */
         .cm-md-table-cell .cm-md-inline-code {
-            overflow-wrap: normal;
-            white-space: nowrap;
+            display: inline-block;
+            width: max-content;
+            max-width: 200px;
+            white-space: normal;
+            overflow-wrap: anywhere;
         }
         .cm-md-table-grid th .cm-md-table-cell[data-placeholder]:empty::before {
             content: attr(data-placeholder);

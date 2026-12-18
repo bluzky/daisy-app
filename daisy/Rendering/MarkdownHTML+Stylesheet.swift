@@ -10,19 +10,19 @@ import Foundation
 // `nonisolated` matters: the targets default to MainActor isolation, and
 // rendering runs off the main actor.
 nonisolated extension MarkdownHTML {
-    /// How a theme draws tables. `lines` is the plain look: a rule above and
-    /// below every row.
+    /// How a theme draws tables. `grid` is the default look: a border around
+    /// every cell.
     enum TableStyle: String, CaseIterable, Codable, Sendable {
-        case lines
         case grid
+        case lines
         case striped
         case minimal
 
         /// The localization key for the style's name.
         var displayName: String {
             switch self {
-            case .lines: "Lines"
             case .grid: "Grid"
+            case .lines: "Lines"
             case .striped: "Striped"
             case .minimal: "Minimal"
             }
@@ -30,22 +30,26 @@ nonisolated extension MarkdownHTML {
     }
 
     /// Rules for a table style, for a theme to emit. `scope` is a selector
-    /// prefix ending in a space, or empty for every table. `lines` needs
-    /// none: it is the stylesheet's own look.
+    /// prefix ending in a space, or empty for every table. `grid` needs
+    /// none: it is the stylesheet's own look. The others drop the side
+    /// borders, keeping only rules between rows.
     static func tableStyleRules(_ style: TableStyle, scope: String = "") -> String {
         let table = "\(scope).md-table-scroll > table"
+        let noSides = "\(table) :is(th, td) { border-inline: 0; }"
         switch style {
-        case .lines:
-            return ""
         case .grid:
-            return "\(table) :is(th, td) { border: 1px solid var(--table-border, var(--grid)); }"
+            return ""
+        case .lines:
+            return noSides
         case .striped:
             return """
+            \(noSides)
             \(table) tbody tr:nth-child(even) \
             { background: var(--table-stripe, color-mix(in srgb, var(--text) 5%, transparent)); }
             """
         case .minimal:
             return """
+            \(noSides)
             \(table) td { border-top: 0; border-bottom: 0; }
             \(table) th { border-top: 0; }
             """
@@ -876,6 +880,26 @@ nonisolated extension MarkdownHTML {
         .md-column { flex: 1 1 0; }
     }
 
+    /* Page breaks from `<!-- pagebreak -->` (EscapingHTMLFormatter+PageBreaks.swift).
+       On screen a dashed rule shows where the page ends; on paper the rule
+       goes and the next block starts a new page, without the top margin it
+       would have mid-page. Print and PDF export both break here, so these
+       rules are not limited to `:root:not(.\(previewPrintClass))`. */
+    .md-page-break {
+        height: 0;
+        margin: \(textScaled(largeBlockSpacing)) 0;
+        border: 0;
+        border-top: 1px dashed var(--grid);
+    }
+    @media print {
+        .md-page-break {
+            break-before: page;
+            margin: 0;
+            border-top: 0;
+        }
+        .md-page-break + * { margin-top: 0; }
+    }
+
     /* Cards from `<!-- card … -->` … `<!-- end-card -->`
        (EscapingHTMLFormatter+Cards.swift). Each option is a class that sets
        one part of the look through custom properties: `fill` the
@@ -1017,6 +1041,10 @@ nonisolated extension MarkdownHTML {
     /* A column never narrows below 100px, however many there are; the
        wrapper scrolls sideways when they no longer fit. */
     .md-table-scroll > table :is(th, td) { min-width: 100px; }
+    /* The default table style is a grid: side borders too. */
+    .md-table-scroll > table :is(th, td) {
+        border-inline: 1px solid var(--table-border, var(--grid));
+    }
     /* Inline code identifies fields such as `mapped_status`. Keep it intact
        so auto table layout reserves its natural width; the wrapper scrolls
        horizontally when a table cannot fit. */

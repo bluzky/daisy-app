@@ -703,9 +703,9 @@ final class ThemeTests: XCTestCase {
     XCTAssertTrue(css.contains("--table-stripe: #778899;"))
     XCTAssertTrue(css.contains(".mdp-deck .mdp-slide .md-table-scroll > table tbody tr:nth-child(even)"))
 
-    let plain = file("p", ":root { --table-style: lines; }")
+    let plain = file("p", ":root { --table-style: grid; }")
     XCTAssertFalse(Theme(file: plain, base: nil)!.slideCSS.contains(".md-table-scroll"),
-                   "lines is the stylesheet's own look")
+                   "grid is the stylesheet's own look")
     XCTAssertNil(file("b", ":root { --table-style: \"}</style>\"; }").light["table-style"],
                  "an unknown style is ignored")
     let base = Theme(file: file("base", ":root { --table-style: striped; }"), base: nil)

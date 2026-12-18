@@ -55,7 +55,7 @@ keyCase("Enter on an empty item inside a quote stays in the quote", "> - a\n> - 
 keyCase("Enter on an empty nested item outdents it", "- a\n  - |", ["Enter"], "- a\n- |")
 keyCase("an outdented item joins the parent's numbered list", "1. a\n   - |", ["Enter"], "1. a\n2. |")
 keyCase("Enter at the start of an item inserts an empty item above", "1. |foo\n2. bar", ["Enter"], "1. \n2. |foo\n3. bar")
-keyCase("Enter keeps a loose list loose", "- a\n\n- b|", ["Enter"], "- a\n\n- b\n\n- |")
+keyCase("Enter never adds a blank line, even in a loose list", "- a\n\n- b|", ["Enter"], "- a\n\n- b\n- |")
 keyCase("Enter leaves a `1. 1. 1.` list's numbering alone", "1. a|\n1. b", ["Enter"], "1. a\n1. |\n1. b")
 keyCase("exiting mid-list continues the numbering below", "1. a\n2. |\n3. b", ["Enter"], "1. a\n\n|\n2. b")
 keyCase("Enter in a fenced code block adds a plain line", "```\n- a|\n```", ["Enter"], "```\n- a\n|\n```")

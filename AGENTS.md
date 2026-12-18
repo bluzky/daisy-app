@@ -15,6 +15,8 @@ A macOS app for previewing Markdown files. AppKit, ships with a sandboxed Quick 
 | Auto-updater      | Sparkle 2.x (Swift package)                                 |
 | Distribution      | GitHub releases + Sparkle appcast on `gh-pages` (Pages) |
 
+Lucy tracker: github
+
 Version is managed centrally in `Version.xcconfig` (`MARKETING_VERSION`, `CURRENT_PROJECT_VERSION`). Both the app and the quick-look extension inherit from it.
 
 ## Codex development workflow

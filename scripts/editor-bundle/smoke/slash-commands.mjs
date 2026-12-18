@@ -545,3 +545,19 @@ const slashInsertTemplate = (body, { source = "", locale = "en" } = {}) => {
   check("Card frames the line's text between an opener and a closer",
     editor.getMarkdown() === "<!-- card -->\nRevenue\n<!-- end-card -->")
 }
+
+{
+  const { host, editor } = slashEditor("")
+  editor.insertTextAt("/pagebreak", 0, 0)
+  check("Page Break is offered in a plain document", slashLabels()[0] === "Page Break")
+  slashKey(host, "Enter")
+  check("Page Break inserts the marker on its own line", editor.getMarkdown() === "<!-- pagebreak -->\n")
+}
+
+{
+  const { host, editor } = slashEditor(" Intro")
+  editor.insertTextAt("/pagebreak", 0, 0)
+  slashKey(host, "Enter")
+  check("Page Break keeps the line's text above the marker",
+    editor.getMarkdown() === "Intro\n\n<!-- pagebreak -->\n")
+}

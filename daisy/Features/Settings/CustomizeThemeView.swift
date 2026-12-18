@@ -365,8 +365,8 @@ struct CustomizeThemeView: View {
     /// they helped.
     private var tableStyleBinding: Binding<MarkdownHTML.TableStyle> {
         Binding(
-            get: { draft.themeColors.tableStyle ?? .lines },
-            set: { draft.themeColors.tableStyle = $0 == .lines ? nil : $0 }
+            get: { draft.themeColors.tableStyle ?? .grid },
+            set: { draft.themeColors.tableStyle = $0 == .grid ? nil : $0 }
         )
     }
 

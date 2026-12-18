@@ -30,8 +30,9 @@ nobody has confirmed yet. IME composition handling is out of scope.
   level.
 - **2.5** **(proposed)** Caret at the start of a non-empty item: insert an
   empty item above.
-- **2.6** **(proposed)** Loose lists (blank lines between items) stay loose;
-  tight lists stay tight.
+- **2.6** Enter never inserts a blank line before the new item, even in a
+  loose list (one with blank lines between items): a single stray blank line
+  elsewhere in the list must not change what Enter does.
 - **2.7** Typing at the left margin of an empty line directly below a list
   starts a paragraph: a blank line is inserted above it first, so Markdown
   does not read the text as a lazy continuation of the last item. Typing

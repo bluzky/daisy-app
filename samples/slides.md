@@ -41,7 +41,7 @@ The steps all show in Read Mode and in a PDF.
 
 ## Beside a picture
 
-![bg right fit](../docs/daisy-logo.png)
+![bg right fit](images/daisy-logo.png)
 
 - `![bg right]` puts the image on one half
 - `![bg]` alone fills the whole slide
@@ -90,15 +90,15 @@ The opener is optional; without it only a heading at the top stays above the col
 
 ## A gallery
 
-![Daisy icon](../docs/app-icon.png)
+![Daisy icon](images/app-icon.png)
 
 <!-- column -->
 
-![Read Mode](../docs/screenshot-main.png)
+![Read Mode](images/screenshot-main.png)
 
 <!-- column -->
 
-![Edit Mode](../docs/screenshot-edit-mode.png)
+![Edit Mode](images/screenshot-edit-mode.png)
 
 <!-- end-columns -->
 
@@ -113,7 +113,7 @@ Images side by side are columns: each image fits inside its column.
 
 `![bg dim blur](…)` darkens and blurs the image behind the text
 
-![bg dim blur](../docs/screenshot-main.png)
+![bg dim blur](images/screenshot-main.png)
 
 ---
 

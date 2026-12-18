@@ -544,7 +544,7 @@ private struct TaskCheckbox: View {
     }
 
     /// The preview's tick path, `M4.4 8.4 L7 11 L11.6 5.4` on a 16-unit box.
-    private struct Tick: Shape {
+    nonisolated private struct Tick: Shape {
         func path(in rect: CGRect) -> Path {
             func point(_ x: CGFloat, _ y: CGFloat) -> CGPoint {
                 CGPoint(x: rect.minX + rect.width * x / 16, y: rect.minY + rect.height * y / 16)

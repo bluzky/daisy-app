@@ -178,14 +178,6 @@ function analyze(lines) {
       item.end = Math.max(item.end, line.index)
     }
   }
-  for (const group of groups) {
-    group.loose = group.items.some((item, i) => {
-      const next = group.items[i + 1]
-      if (!next) return false
-      for (let index = item.end + 1; index < next.index; index++) if (lines[index].kind === "blank") return true
-      return false
-    })
-  }
   return groups
 }
 
@@ -455,9 +447,7 @@ function enter(state, range) {
     }
     line.content = text.slice(prefix, at).replace(/[ \t]+$/, "")
     const next = newItem(line, text.slice(at))
-    const added = [next]
-    if (line.group.loose) added.unshift(blankLine(line.quote))
-    insertAt(line.index + 1, ...added)
+    insertAt(line.index + 1, next)
     return cursorResult(state, block, next, prefixLength(next))
   }
 

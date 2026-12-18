@@ -2,6 +2,8 @@
 "Install CLI..." = "Install CLI...";
 "Install AI Skills…" = "Install AI Skills…";
 "Install AI Skills" = "Install AI Skills";
+"Open Sample Documents" = "Open Sample Documents";
+"Couldn’t open the sample documents" = "Couldn’t open the sample documents";
 "Choose the folder your AI agent reads skills from. Daisy adds a “daisy-slides” and a “daisy-widgets” folder inside it." = "Choose the folder your AI agent reads skills from. Daisy adds a “daisy-slides” and a “daisy-widgets” folder inside it.";
 "Install Here" = "Install Here";
 "Claude Code (~/.claude/skills)" = "Claude Code (~/.claude/skills)";

@@ -1652,6 +1652,30 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                                    keyEquivalent: "")
         skillItem.target = self
         appMenu.insertItem(skillItem, at: appMenu.index(of: cliItem) + 1)
+
+        let samplesItem = NSMenuItem(title: L("Open Sample Documents"),
+                                     action: #selector(openSampleDocuments(_:)),
+                                     keyEquivalent: "")
+        samplesItem.target = self
+        appMenu.insertItem(samplesItem, at: appMenu.index(of: skillItem) + 1)
+    }
+
+    /// Copies the bundled samples (`SampleDocuments`) to Application Support,
+    /// keeping any the user has edited, and opens that folder in a window.
+    @objc private func openSampleDocuments(_ sender: Any?) {
+        do {
+            guard let source = SampleDocuments.bundledFolder() else {
+                throw CocoaError(.fileNoSuchFile)
+            }
+            let destination = try SampleDocuments.defaultDestination()
+            try SampleDocuments.install(from: source, to: destination)
+            openFolder(destination)
+        } catch {
+            let alert = NSAlert()
+            alert.messageText = L("Couldn’t open the sample documents")
+            alert.informativeText = error.localizedDescription
+            alert.runModal()
+        }
     }
 
     private func installWhatsNewMenuItem() {

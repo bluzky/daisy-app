@@ -88,15 +88,27 @@ nonisolated extension EscapingHTMLFormatter {
 
     /// Visits `document`'s blocks in order, wrapping each well-formed column
     /// group in `.md-columns` and each well-formed card in `.md-card`
-    /// (`EscapingHTMLFormatter+Cards.swift`), at the top level or in a column.
+    /// (`EscapingHTMLFormatter+Cards.swift`), at the top level or in a column,
+    /// and turning each top-level `<!-- pagebreak -->` into `.md-page-break`.
     mutating func visitDocumentBlocks(_ document: Document) {
         let children = Array(document.children)
         var index = 0
+        var afterPageBreak = false
         while index < children.count {
             let child = children[index]
+            // A page break drops the blank lines on both sides of it
+            // (`EscapingHTMLFormatter+PageBreaks.swift`).
+            if DocumentPageBreak.isMarker(child) {
+                emitPageBreak(child)
+                afterPageBreak = true
+                index += 1
+                continue
+            }
+            let spacers = !afterPageBreak
+            afterPageBreak = false
             if DocumentColumns.marker(of: child) == .open,
                let group = DocumentColumns.group(in: children, opening: index) {
-                emitBlankLineSpacers(before: child)
+                if spacers { emitBlankLineSpacers(before: child) }
                 emit("<div class=\"md-columns\" data-columns=\"\(group.columns.count)\">\n")
                 for column in group.columns {
                     emit("<div class=\"md-column\">\n")
@@ -110,14 +122,14 @@ nonisolated extension EscapingHTMLFormatter {
                 continue
             }
             if let card = DocumentCards.card(in: children, opening: index, limit: children.count) {
-                emitBlankLineSpacers(before: child)
+                if spacers { emitBlankLineSpacers(before: child) }
                 emitCard(card, in: children)
                 index = card.end + 1
                 continue
             }
             // CommonMark discards source blank lines between blocks. Restore
             // every authored line in addition to the blocks' semantic margins.
-            emitBlankLineSpacers(before: child)
+            if spacers { emitBlankLineSpacers(before: child) }
             visit(child)
             index += 1
         }

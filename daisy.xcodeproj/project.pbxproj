@@ -114,8 +114,10 @@
 				Rendering/CodeHighlighter.swift,
 				Rendering/CommentSelectionScript.swift,
 				Rendering/DocumentFontSetting.swift,
+				Rendering/DocumentPageBreak.swift,
 				"Rendering/EscapingHTMLFormatter+Cards.swift",
 				"Rendering/EscapingHTMLFormatter+Columns.swift",
+				"Rendering/EscapingHTMLFormatter+PageBreaks.swift",
 				Rendering/EscapingHTMLFormatter.swift,
 				Rendering/ExternalLinkPolicy.swift,
 				Rendering/MarkdownAssetResolution.swift,
@@ -292,6 +294,7 @@
 				9A0207BE2FA0ED7C00092060 /* Frameworks */,
 				9A0207BF2FA0ED7C00092060 /* Resources */,
 				9AF0000000000000000001B0 /* Bundle AI Skills */,
+				9AF0000000000000000001C0 /* Bundle Samples */,
 				9AC100010000000000000003 /* Copy CLI Tool */,
 				9A02093D2FA10D4C00092060 /* Embed Foundation Extensions */,
 			);
@@ -477,6 +480,27 @@
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "set -e\n# Ships Daisy's agent skills inside the app so Install AI Skills...\n# can copy them (AgentSkillsInstaller.skills). -L turns the guide\n# symlinks into real files.\nfor SKILL in daisy-slides daisy-widgets; do\n  DEST=\"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/$SKILL-skill\"\n  mkdir -p \"$DEST\"\n  rsync -aL --delete --exclude '__pycache__' --exclude '.DS_Store' \"$SRCROOT/.agents/skills/$SKILL/\" \"$DEST/\"\ndone\n";
+			showEnvVarsInLog = 0;
+		};
+		9AF0000000000000000001C0 /* Bundle Samples */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Bundle Samples";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/Samples",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -e\n# Ships samples/ inside the app so Daisy > Open Sample Documents\n# can copy them (SampleDocuments). -L turns the image symlinks\n# into real files.\nDEST=\"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/Samples\"\nmkdir -p \"$DEST\"\nrsync -aL --delete --exclude '.DS_Store' \"$SRCROOT/samples/\" \"$DEST/\"\n";
 			showEnvVarsInLog = 0;
 		};
 /* End PBXShellScriptBuildPhase section */
