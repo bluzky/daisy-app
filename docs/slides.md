@@ -164,7 +164,7 @@ The `@theme` comment holds the theme's settings:
 | `--code-bg` | Code block background, also the stat tile fill. |
 | `--table-header-bg`, `--table-header-text` | Background and text of a table's header row. |
 | `--table-border`, `--table-stripe` | A table's lines, and the shaded rows of a `striped` table. |
-| `--table-style` | `lines` (default: a rule above and below each row), `grid` (borders between all cells), `striped` (every other row shaded) or `minimal` (only a rule under the header). |
+| `--table-style` | `grid` (default: borders between all cells), `lines` (a rule above and below each row), `striped` (every other row shaded) or `minimal` (only a rule under the header). |
 | `--widget-default`, `--widget-accent`, `--widget-success`, `--widget-info`, `--widget-warning`, `--widget-danger`, `--widget-series-1` … `--widget-series-8` | The [widget palette](widgets.md#colors): cards, badges, shapes, stat tiles, progress bars and charts. |
 | `--font-body`, `--font-heading`, `--font-code` | Font lists for body text, headings and code. |
 | `--body-weight` | `400` or `600` (heavier body text). |

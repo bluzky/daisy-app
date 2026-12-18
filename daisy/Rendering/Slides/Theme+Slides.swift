@@ -195,7 +195,7 @@ nonisolated extension Theme {
             """)
         }
         if let style = lightTokens["table-style"].flatMap(MarkdownHTML.TableStyle.init(rawValue:)),
-           style != .lines {
+           style != .grid {
             rules.append(MarkdownHTML.tableStyleRules(style, scope: ".mdp-deck .mdp-slide "))
         }
         if let weight = lightTokens["body-weight"] {

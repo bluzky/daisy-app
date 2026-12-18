@@ -224,7 +224,7 @@ nonisolated enum MarkdownHTML {
             where Self.isColorProperty(property) {
                 rules += Self.propertyRules(property, light: lightColors[property], dark: darkColors[property])
             }
-            if let tableStyle, tableStyle != .lines {
+            if let tableStyle, tableStyle != .grid {
                 rules.append(MarkdownHTML.tableStyleRules(tableStyle))
             }
             if let light = Self.sanitizedHexColor(lightPageBackground) {

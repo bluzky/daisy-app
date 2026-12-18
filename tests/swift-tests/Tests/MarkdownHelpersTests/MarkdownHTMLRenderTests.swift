@@ -405,15 +405,15 @@ final class MarkdownHTMLRenderTests: XCTestCase {
         let overrides = MarkdownHTML.ThemeOverrides(
             lightTableColors: ["--table-border": "#D2D2D7", "--table-bogus": "#000000"],
             darkTableColors: ["--table-stripe": "#242222", "--table-header-bg": "red;}"],
-            tableStyle: .grid
+            tableStyle: .lines
         )
         let css = overrides.css
         XCTAssertTrue(css.contains(":root { --table-border: #D2D2D7; }"))
         XCTAssertTrue(css.contains(":root[data-mdp-color-scheme=\"dark\"] { --table-stripe: #242222; }"))
         XCTAssertFalse(css.contains("--table-bogus"), "only the known properties are emitted")
         XCTAssertFalse(css.contains("red;}"), "a non-hex value never reaches the page")
-        XCTAssertTrue(css.contains(".md-table-scroll > table :is(th, td) { border: 1px solid"))
-        XCTAssertFalse(MarkdownHTML.ThemeOverrides(tableStyle: .lines).css.contains(".md-table-scroll"))
+        XCTAssertTrue(css.contains(".md-table-scroll > table :is(th, td) { border-inline: 0; }"))
+        XCTAssertFalse(MarkdownHTML.ThemeOverrides(tableStyle: .grid).css.contains(".md-table-scroll"))
     }
 
     func testTableHeaderTextStaysReadableOnTheHeaderColor() {
